@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    container_name: meusaldo-postgres-dev
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: controle_despesas
+      POSTGRES_USER: meusaldo_dev
+      POSTGRES_PASSWORD: meusaldo_local_only
+    ports:
+      - "5432:5432"
+    volumes:
+      - meusaldo_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U meusaldo_dev -d controle_despesas"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  meusaldo_pgdata:
